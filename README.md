@@ -4,8 +4,8 @@
 
 ## Играть онлайн
 
-- **Vercel:** https://goat-quiz-2027-anna-vibe.vercel.app/
-- **GitHub Pages:** https://annarishvibe.github.io/goat-quiz-2027/
+- **GitHub Pages (основная ссылка):** https://annarishvibe.github.io/goat-quiz-2027/
+- **Vercel (резерв):** https://goat-quiz-2027-anna-vibe.vercel.app/
 - Локально: открыть `goat-quiz.html` в браузере — файл автономный, без сборки, зависимостей и интернета.
 
 ## Что в репозитории
@@ -16,10 +16,10 @@
 | `index.html` | перенаправление на `goat-quiz.html`, чтобы работал корень GitHub Pages |
 | `goat-quiz-slides/slides.html` | исходник слайдов: обложка, 10 вопросов, 10 ответов и заглавный слайд для игры |
 | `goat-quiz-slides/00-cover.png` | обложка текстовой карусели, 1080×1350 |
-| `goat-quiz-slides/00-game-cover.png` | заглавный слайд для онлайн-игры со ссылкой и QR-кодом, 1080×1350 |
+| `goat-quiz-slides/00-game-cover.png` | заглавный слайд для онлайн-игры со ссылкой на GitHub Pages и QR-кодом, 1080×1350 |
 | `goat-quiz-slides/q01.png` … `q10.png` | 10 слайдов с вопросами, 1080×1350 |
 | `goat-quiz-slides/a01.png` … `a10.png` | 10 слайдов с ответами и пояснениями, 1080×1350 |
-| `goat-quiz-slides/qr-game.png` | QR-код на страницу игры (для `00-game-cover.png`) |
+| `goat-quiz-slides/qr-game.png` | QR-код на страницу игры на GitHub Pages (для `00-game-cover.png`) |
 | `goat-quiz-slides/posts.txt` | готовые тексты постов для ВК/ОК и серия для канала MAX |
 | `goat-quiz-slides/README.md` | описание слайдов и как их пересобрать |
 
@@ -37,7 +37,7 @@
 - Вопросы, варианты, верные ответы и общие пояснения — массив `Q` в `goat-quiz.html`.
 - Объяснения «почему не подходит» — массив `W` (10 × 4; на месте верного варианта пусто).
 - Стили — в `<style>`, экраны и логика — в функциях `renderStart()`, `renderQuestion()`, `answer()`, `nextQ()`, `renderFinal()`.
-- Чтобы обновить игру на Vercel, задеплойте изменённый `goat-quiz.html` как `index.html` (или подключите репозиторий к Vercel).
+- Основная публикация — GitHub Pages: изменения в ветке `main` попадают туда автоматически после коммита. Vercel (`goat-quiz-2027`) — резервная копия; чтобы обновить её, задеплойте изменённый `goat-quiz.html` как `index.html` или подключите репозиторий к Vercel.
 
 ## Как править слайды
 
@@ -49,6 +49,6 @@
 
 ## Публикация
 
-- **Vercel:** проект `goat-quiz-2027` (ссылка выше).
-- **GitHub Pages:** ветка `main`, корень репозитория. Обновляется автоматически после каждого коммита.
+- **GitHub Pages (основное):** ветка `main`, корень репозитория. Обновляется автоматически после каждого коммита: https://annarishvibe.github.io/goat-quiz-2027/
+- **Vercel (резерв):** проект `goat-quiz-2027` — https://goat-quiz-2027-anna-vibe.vercel.app/
 - Подойдёт любой статический хостинг: игра — один HTML-файл без внешних зависимостей.
