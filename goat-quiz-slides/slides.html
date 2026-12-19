@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Слайды викторины — год Огненной Козы</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#05070f}
+  body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#fff}
+
+  .slide{
+    position:relative;width:1080px;height:1350px;overflow:hidden;
+    padding:64px 72px 56px;display:flex;flex-direction:column;
+    background:
+      radial-gradient(70% 55% at 12% 0%,rgba(96,120,255,.62) 0%,rgba(96,120,255,0) 62%),
+      radial-gradient(62% 48% at 88% 2%,rgba(196,92,255,.46) 0%,rgba(196,92,255,0) 60%),
+      radial-gradient(65% 50% at 50% 104%,rgba(255,168,72,.34) 0%,rgba(255,168,72,0) 64%),
+      linear-gradient(160deg,#2b3a86 0%,#1e2a68 38%,#131a44 72%,#0c1230 100%);
+    page-break-after:always;
+  }
+  .frame{position:absolute;inset:34px;border:2px solid rgba(255,225,160,.3);border-radius:36px;pointer-events:none;z-index:3}
+  .snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+  .snow::after{content:"";position:absolute;inset:0;
+    background:radial-gradient(62% 46% at 50% 54%,rgba(7,11,28,.5),rgba(7,11,28,0) 74%)}
+  .snow span{position:absolute;color:#e6f0ff;line-height:1}
+
+  .decor{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .decor i{position:absolute;border-radius:50%;display:block}
+  .garland{position:absolute;left:0;right:0;top:0;height:134px;pointer-events:none;z-index:4}
+  .garland svg{position:absolute;inset:0;width:100%;height:100%}
+  .bulb{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;
+    background:radial-gradient(circle,#fff 0 20%,var(--c) 46%,rgba(0,0,0,0) 72%);
+    box-shadow:0 0 20px 6px var(--c);opacity:.9}
+  .spark{position:absolute;color:#ffd479;line-height:1;pointer-events:none}
+
+  .head{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .pill{font-size:26px;letter-spacing:.6px;padding:12px 26px;border-radius:999px;
+    background:rgba(245,200,107,.14);color:#ffd88a;border:2px solid rgba(245,200,107,.32);white-space:nowrap}
+  .pill.soft{background:rgba(255,255,255,.06);color:#c9d6f5;border-color:rgba(255,255,255,.16)}
+
+  .body{position:relative;z-index:2;flex:1;display:flex;align-items:center;padding:12px 0}
+  .stack{width:100%;display:flex;flex-direction:column;gap:40px}
+
+  .q{font-size:64px;line-height:1.16;font-weight:700;text-align:center;letter-spacing:-.4px}
+  .q.small{font-size:44px}
+  .opts{display:flex;flex-direction:column;gap:22px}
+  .opt{display:flex;align-items:flex-start;gap:24px;padding:28px 32px;border-radius:26px;
+    background:rgba(255,255,255,.1);border:3px solid rgba(255,255,255,.2);font-size:35px;line-height:1.24}
+  .key{flex:0 0 58px;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:28px;font-weight:700;color:#ffd88a;background:rgba(245,200,107,.16);
+    border:2px solid rgba(245,200,107,.36);margin-top:-4px}
+
+  .answer{display:flex;align-items:flex-start;gap:24px;padding:30px 32px;border-radius:26px;
+    background:linear-gradient(180deg,#39d07f,#1d9a58);border:3px solid #9bf7c4;font-size:36px;line-height:1.22;font-weight:600}
+  .answer .key{color:#0b3d24;background:rgba(255,255,255,.85);border-color:#fff}
+  .why{font-size:34px;line-height:1.42;color:#eef3ff;padding:30px 34px;border-radius:0 24px 24px 0;
+    border-left:6px solid #f5c86b;background:rgba(20,26,64,.55)}
+  .why b{color:#ffd88a}
+
+  .foot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;
+    font-size:24px;color:#9fb0d8;padding-top:26px}
+
+  /* обложка */
+  .cover .body{align-items:center;text-align:center}
+  .cover .stack{gap:34px;align-items:center}
+  .goat{font-size:170px;line-height:1;filter:drop-shadow(0 18px 40px rgba(0,0,0,.55))}
+  .cover h1{font-size:86px;line-height:1.08;letter-spacing:-1.5px}
+  .cover h1 span{color:#ffd88a}
+  .lead{font-size:36px;line-height:1.4;color:#dbe5ff}
+  .rules{display:flex;flex-direction:column;gap:16px;font-size:30px;color:#c9d6f5;text-align:left;margin-top:6px}
+  .rules div{display:flex;gap:16px;align-items:flex-start}
+  .rules i{font-style:normal;color:#ffd88a}
+  .badge{display:inline-flex;align-items:center;gap:14px;font-size:28px;color:#ffd88a;
+    padding:12px 28px;border-radius:999px;border:2px solid rgba(245,200,107,.35);background:rgba(245,200,107,.1)}
+
+  /* заглавный слайд для онлайн-игры */
+  .gcover .body{align-items:center;text-align:center;padding:6px 0 0}
+  .gcover .stack{width:100%;gap:0;align-items:center}
+  .gcover .goat{font-size:150px;line-height:1}
+  .gcover h1{font-size:88px;line-height:1.06;letter-spacing:-1.6px;margin-top:14px}
+  .gcover h1 span{color:#ffd88a}
+  .gcover .lead{font-size:31px;line-height:1.38;color:#dbe5ff;margin-top:20px}
+  .gcover .steps{width:100%;margin-top:26px;display:flex;flex-direction:column;gap:12px;
+    padding:24px 30px;border-radius:30px;background:rgba(11,18,48,.62);border:2px solid rgba(160,180,255,.28);
+    text-align:left;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+  .gcover .steps div{display:flex;align-items:center;gap:18px;font-size:30px;line-height:1.3;color:#f3f6ff}
+  .gcover .steps i{flex:0 0 46px;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-style:normal;font-size:24px;font-weight:800;color:#20160a;
+    background:linear-gradient(180deg,#ffdd9a,#f0b84e);box-shadow:0 0 20px rgba(240,184,78,.4)}
+  .gcover .steps b{color:#ffd88a;font-weight:700}
+  .gcover .steps .ok{color:#7cf0b0;font-weight:700}
+  .gcover .steps .bad{color:#ff9a8a;font-weight:700}
+  .gcover .play{width:100%;margin-top:24px;display:flex;align-items:center;gap:24px;text-align:left;
+    padding:20px 22px 20px 30px;border-radius:32px;
+    background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.07));
+    border:2px solid rgba(245,200,107,.48);box-shadow:0 22px 56px rgba(0,0,0,.35)}
+  .gcover .play .left{flex:1;min-width:0}
+  .gcover .play .lbl{display:inline-block;font-size:23px;font-weight:800;letter-spacing:2.2px;color:#20160a;
+    padding:7px 18px;border-radius:999px;background:linear-gradient(180deg,#ffdd9a,#f0b84e);margin-bottom:12px}
+  .gcover .play .url{font-size:34px;font-weight:800;letter-spacing:-.4px;color:#fff;line-height:1.15;white-space:nowrap}
+  .gcover .play .hint{font-size:24px;line-height:1.35;color:#c9d6f5;margin-top:10px}
+  .gcover .qr{flex:0 0 206px;width:206px;height:206px;padding:13px;border-radius:24px;background:#fff;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+  .gcover .qr img{width:100%;height:100%;display:block;border-radius:6px}
+  .gcover .foot{width:100%;padding-top:22px}
+</style>
+</head>
+<body>
+<div id="deck"></div>
+
+<script>
+const Q = [
+ {q:"Почему 2027 год называют годом Огненной Козы?",
+  a:["Так постановили астрологи на конгрессе","По восточному календарю: 12 животных и 5 стихий","По знаку зодиака, под которым родятся все дети 2027 года","По славянскому календарю, где годы названы животными"],
+  c:1,
+  why:"В восточном календаре 12 животных умножаются на 5 стихий — дерево, огонь, земля, металл, вода. Получается цикл из 60 лет. 2027-й — год Козы (её же называют Овцой) со стихией Огня, предыдущий такой был в 1967-м. Начинается он не 1 января, а с лунного Нового года в феврале."},
+
+ {q:"Откуда пришло выражение «козёл отпущения»?",
+  a:["Из греческих мифов","Из Библии: грехи возлагали на козла и отпускали его в пустыню","С русских ярмарок","Из басен Эзопа"],
+  c:1,
+  why:"В книге Левит описан обряд дня Йом Кипур: один козёл приносился в жертву, а на второго «для Азазеля» возлагали грехи общины и уводили в пустыню. Позже так стали называть того, на кого сваливают чужую вину."},
+
+ {q:"Чем прославилась коза Амальтея?",
+  a:["Переплыла Геллеспонт","Вскормила молоком младенца Зевса на Крите","Охраняла золотое руно","Научила людей делать сыр"],
+  c:1,
+  why:"По мифу Амальтея выкормила спрятанного от отца Зевса. Её сломанный рог наполняли плодами и вином — так появился рог изобилия, символ достатка."},
+
+ {q:"Слово «трагедия» буквально переводится как…",
+  a:["«Песнь козлов»","«Слёзы богов»","«Крик толпы»","«Гибель героя»"],
+  c:0,
+  why:"Греч. τράγος — «козёл», ᾠδή — «песня». Хор ряженых в козлиные шкуры пел в честь Диониса, и из этого обряда вырос античный театр."},
+
+ {q:"Как изображают созвездие и знак Козерога?",
+  a:["Козёл с рыбьим хвостом","Козёл с орлиными крыльями","Обычный козёл","Козёл с золотыми рогами"],
+  c:0,
+  why:"Латинское Capricornus значит «рогатый козёл», но на старинных картах неба это козёл с рыбьим хвостом: по мифу Пан бросился в Нил, спасаясь от чудовища Тифона, и нижняя часть тела стала рыбьей."},
+
+ {q:"Что изменил Пётр I в праздновании Нового года?",
+  a:["Запретил ёлки","Перенёс начало года с 1 сентября на 1 января и велел украшать дома ветвями","Придумал салют","Ввёл в меню оливье"],
+  c:1,
+  why:"Указом 1699 года празднование перенесли на 1 января 1700 года. Людям велели украшать ворота ветками сосны, ели и можжевельника, пускать ракеты и жечь огни. До этого год начинался 1 сентября."},
+
+ {q:"Из какой страны пришла традиция ставить и украшать ёлку?",
+  a:["Германия","Англия","Норвегия","Россия"],
+  c:0,
+  why:"Украшенное дерево — немецкая рождественская традиция. В XIX веке она распространилась по Европе и прижилась в России, где ёлки сначала были домашними, а потом стали публичными."},
+
+ {q:"Жители какой страны под бой часов съедают 12 виноградин?",
+  a:["Италия","Испания","Мексика","Португалия"],
+  c:1,
+  why:"В Испании на Новый год съедают по виноградине на каждый удар часов — по одной на месяц удачи. Обычай связан с виноградным урожаем, а теперь это общенациональный ритуал."},
+
+ {q:"Кто написал пьесу-сказку «Двенадцать месяцев»?",
+  a:["К. Чуковский","С. Маршак","П. Бажов","А. Толстой"],
+  c:1,
+  why:"Самуил Маршак написал её в 1943 году по мотивам словацкой народной сказки о девочке, увидевшей сразу все двенадцать месяцев. По пьесе снят знаменитый фильм."},
+
+ {q:"Кто написал пьесу «Снегурочка», по которой Римский-Корсаков создал оперу?",
+  a:["А. Островский","А. Пушкин","Н. Гоголь","И. Тургенев"],
+  c:0,
+  why:"Александр Островский написал «Снегурочку» в 1873 году, взяв фольклорный образ дочери Мороза и Весны. Опера Римского-Корсакова появилась несколько лет позже."}
+];
+
+const LET = ['А','Б','В','Г'];
+const TOTAL = Q.length;
+
+/* предсказуемые снежинки, чтобы слайды выглядели однотипно */
+function snow(n){
+  let s = '', seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < n; i++) {
+    const left = (rnd() * 100).toFixed(2);
+    const top = (rnd() * 100).toFixed(2);
+    const size = (12 + rnd() * 22).toFixed(0);
+    const op = (0.2 + rnd() * 0.36).toFixed(2);
+    s += '<span style="left:' + left + '%;top:' + top + '%;font-size:' + size + 'px;opacity:' + op + '">❄</span>';
+  }
+  return '<div class="snow">' + s + '</div>';
+}
+
+/* яркое новогоднее обрамление: боке, искры, гирлянда */
+function decor(){
+  let s = '<div class="decor">';
+  const cols = ['255,212,121', '110,231,249', '255,122,184', '180,139,255', '142,240,168'];
+  for (let i = 0; i < 14; i++) {
+    const size = (90 + Math.random() * 260).toFixed(0);
+    const c = cols[i % cols.length];
+    s += '<i style="width:' + size + 'px;height:' + size + 'px;left:' + (Math.random() * 100).toFixed(1) +
+         '%;top:' + (Math.random() * 100).toFixed(1) +
+         '%;background:radial-gradient(circle,rgba(' + c + ',.55) 0%,rgba(' + c + ',.18) 45%,rgba(' + c + ',0) 70%);' +
+         'filter:blur(' + (10 + Math.random() * 18).toFixed(0) + 'px);opacity:' + (0.22 + Math.random() * 0.3).toFixed(2) + '"></i>';
+  }
+  const glyphs = ['✦', '✧'], sparkCols = ['#fff2c9', '#ffd479', '#9fe8ff'];
+  for (let i = 0; i < 26; i++) {
+    s += '<span class="spark" style="left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 100).toFixed(1) +
+         '%;font-size:' + (12 + Math.random() * 24).toFixed(0) + 'px;opacity:' + (0.25 + Math.random() * 0.5).toFixed(2) +
+         ';color:' + sparkCols[i % 3] + '">' + glyphs[i % 2] + '</span>';
+  }
+  s += '</div>';
+
+  const N = 17, pts = [], bulbCols = ['#ffd479', '#ff7ab8', '#6ee7f9', '#8ef0a8', '#b48bff'];
+  for (let n = 0; n < N; n++) {
+    const t = n / (N - 1);
+    pts.push([2 + t * 96, 8 + 46 * Math.pow((t - 0.5) * 2, 2)]);
+  }
+  const d = 'M' + pts.map(function(p){ return p[0].toFixed(2) + ' ' + p[1].toFixed(2); }).join(' L');
+  s += '<div class="garland"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="' + d +
+       '" fill="none" stroke="rgba(255,240,200,.32)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>' +
+       pts.map(function(p, n){
+         return '<span class="bulb" style="left:' + p[0].toFixed(2) + '%;top:' + p[1].toFixed(2) +
+                '%;--c:' + bulbCols[n % bulbCols.length] + '"></span>';
+       }).join('') + '</div>';
+  return s;
+}
+
+function shell(inner, extraClass){
+  return '<section class="slide ' + (extraClass || '') + '">' + decor() + snow(42) +
+    '<div class="frame"></div>' + inner + '</section>';
+}
+
+function cover(){
+  return shell(
+    '<div class="head"><span class="pill">Новогодняя викторина</span><span class="pill soft">10 вопросов</span></div>' +
+    '<div class="body"><div class="stack">' +
+      '<div class="goat">🐐</div>' +
+      '<h1>Встречаем год<br><span>Огненной Козы</span></h1>' +
+      '<p class="lead">Традиции, мифы и книги —<br>проверьте, что вы знаете о Новом годе</p>' +
+      '<div class="rules">' +
+        '<div><i>1.</i><span>Листайте карточки: на каждой один вопрос и четыре варианта</span></div>' +
+        '<div><i>2.</i><span>Свой вариант пишите в комментариях — буквой</span></div>' +
+        '<div><i>3.</i><span>Правильные ответы с пояснениями — в следующем посте</span></div>' +
+      '</div>' +
+      '<div class="badge">🎄 Листайте →</div>' +
+    '</div></div>' +
+    '<div class="foot"><span>Викторина библиотеки</span><span>2027</span></div>'
+  , 'cover');
+}
+
+function question(n){
+  const q = Q[n - 1];
+  return shell(
+    '<div class="head"><span class="pill">Вопрос ' + n + ' из ' + TOTAL + '</span><span class="pill soft">🐐 Огненная Коза</span></div>' +
+    '<div class="body"><div class="stack">' +
+      '<div class="q" data-size="62">' + q.q + '</div>' +
+      '<div class="opts">' + q.a.map(function(t, k){
+        return '<div class="opt"><span class="key">' + LET[k] + '</span><span>' + t + '</span></div>';
+      }).join('') + '</div>' +
+    '</div></div>' +
+    '<div class="foot"><span>Ваш вариант — в комментариях ↓</span><span>' + n + ' / ' + TOTAL + '</span></div>'
+  );
+}
+
+function answer(n){
+  const q = Q[n - 1];
+  return shell(
+    '<div class="head"><span class="pill">Ответ ' + n + ' из ' + TOTAL + '</span><span class="pill soft">✅ Проверяем</span></div>' +
+    '<div class="body"><div class="stack">' +
+      '<div class="q small" data-size="44">' + q.q + '</div>' +
+      '<div class="answer"><span class="key">' + LET[q.c] + '</span><span>' + q.a[q.c] + '</span></div>' +
+      '<div class="why" data-size="34">' + q.why + '</div>' +
+    '</div></div>' +
+    '<div class="foot"><span>Сколько совпало? Напишите в комментариях</span><span>' + n + ' / ' + TOTAL + '</span></div>'
+  );
+}
+
+function gameCover(){
+  return shell(
+    '<div class="head"><span class="pill">Новогодняя викторина</span><span class="pill soft">Онлайн-игра · 10 вопросов</span></div>' +
+    '<div class="body"><div class="stack">' +
+      '<div class="goat">🐐</div>' +
+      '<h1>Встречаем год<br><span>Огненной Козы</span></h1>' +
+      '<p class="lead">10 вопросов о традициях, мифах и книгах —<br>играйте онлайн и проверяйте себя сразу</p>' +
+      '<div class="steps">' +
+        '<div><i>1</i><span>Нажмите на вариант ответа</span></div>' +
+        '<div><i>2</i><span><span class="ok">Верный</span> загорится зелёным, <span class="bad">неверный</span> — красным</span></div>' +
+        '<div><i>3</i><span>Сразу увидите <b>правильный ответ</b> и объяснение</span></div>' +
+      '</div>' +
+      '<div class="play"><div class="left">' +
+        '<span class="lbl">ИГРАТЬ ОНЛАЙН</span>' +
+        '<div class="url">goat-quiz-2027-anna-vibe.vercel.app</div>' +
+        '<div class="hint">Отсканируйте QR-код камерой телефона<br>или откройте ссылку в браузере</div>' +
+      '</div><div class="qr"><img src="qr-game.png" alt="QR-код игры"></div></div>' +
+    '</div></div>' +
+    '<div class="foot"><span>Викторина библиотеки</span><span>2027</span></div>'
+  , 'gcover');
+}
+
+/* сборка */
+const ALL = [cover()]
+  .concat(Q.map(function(_, k){ return question(k + 1); }))
+  .concat(Q.map(function(_, k){ return answer(k + 1); }));
+
+function fitAll(){
+  document.querySelectorAll('.slide').forEach(function(slide){
+    const body = slide.querySelector('.body');
+    const stack = slide.querySelector('.stack');
+    const items = slide.querySelectorAll('[data-size]');
+    let scale = 1;
+    for (let guard = 0; guard < 40; guard++) {
+      if (stack.scrollHeight <= body.clientHeight - 4) break;
+      scale -= 0.02;
+      items.forEach(function(el){
+        el.style.fontSize = (parseFloat(el.dataset.size) * scale).toFixed(1) + 'px';
+      });
+    }
+    slide.dataset.scale = scale.toFixed(2);
+    slide.dataset.overflow = Math.max(0, stack.scrollHeight - body.clientHeight);
+  });
+}
+
+function build(list){
+  document.getElementById('deck').innerHTML = list.join('');
+  fitAll();
+  document.querySelectorAll('.slide').forEach(function(s, i){ s.dataset.index = i + 1; });
+}
+
+build(ALL);
+
+/* рендер одного слайда на весь документ — так удобно снимать PNG */
+window.renderOnly = function(n){
+  document.documentElement.style.overflow = 'hidden';
+  build([ALL[n - 1]]);
+  return n;
+};
+window.audit = function(){
+  return Array.prototype.map.call(document.querySelectorAll('.slide'), function(s){
+    return { index: +s.dataset.index, scale: +s.dataset.scale, overflow: +s.dataset.overflow };
+  });
+};
+window.renderGameCover = function(){
+  document.documentElement.style.overflow = 'hidden';
+  build([gameCover()]);
+  const slide = document.querySelector('.slide');
+  return {
+    overflow: +slide.dataset.overflow,
+    urlWidth: Math.round(document.querySelector('.url').getBoundingClientRect().width),
+    urlBox: Math.round(document.querySelector('.url').parentElement.getBoundingClientRect().width),
+    body: document.querySelector('.body').clientHeight,
+    stack: document.querySelector('.stack').scrollHeight
+  };
+};
+window.slideCount = ALL.length;
+</script>
+</body>
+</html>

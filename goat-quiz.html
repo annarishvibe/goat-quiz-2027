@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Встречаем год Огненной Козы</title>
+<style>
+*{box-sizing:border-box}
+html{height:100%}
+body{margin:0;min-height:100%;padding:16px;display:flex;align-items:center;justify-content:center;
+ font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#fff;overflow-y:auto;
+ background:
+  radial-gradient(70% 55% at 12% 0%,rgba(96,120,255,.6) 0%,rgba(96,120,255,0) 62%),
+  radial-gradient(62% 48% at 88% 2%,rgba(196,92,255,.45) 0%,rgba(196,92,255,0) 60%),
+  radial-gradient(65% 50% at 50% 104%,rgba(255,168,72,.34) 0%,rgba(255,168,72,0) 64%),
+  linear-gradient(160deg,#2b3a86 0%,#1e2a68 38%,#131a44 72%,#0c1230 100%)}
+#snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#bokeh{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#bokeh i{position:absolute;border-radius:50%;display:block}
+#garland{position:fixed;left:0;right:0;top:0;height:16vh;pointer-events:none;z-index:1}
+#garland svg{position:absolute;inset:0;width:100%;height:100%}
+.bulb{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;
+ background:radial-gradient(circle,#fff 0 20%,var(--c) 45%,rgba(0,0,0,0) 72%);
+ box-shadow:0 0 22px 7px var(--c);opacity:.8;animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.62}50%{opacity:.95}}
+.spark{position:fixed;color:#ffd479;pointer-events:none;z-index:0;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.18;transform:scale(.85)}50%{opacity:.7;transform:scale(1)}}
+#snow span{position:absolute;top:-12vh;color:#d7e8ff;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(120vh) rotate(360deg)}}
+.card{position:relative;z-index:2;width:100%;max-width:900px;background:rgba(11,18,48,.75);
+ border:1px solid rgba(245,200,107,.35);border-radius:24px;padding:clamp(16px,3vw,36px);
+ box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pill{font-size:14px;letter-spacing:.4px;padding:6px 14px;border-radius:999px;
+ background:rgba(245,200,107,.14);color:#ffd88a;border:1px solid rgba(245,200,107,.3)}
+h1{font-size:clamp(20px,3.6vw,38px);text-align:center;line-height:1.25;margin:20px 0 24px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{font-family:inherit;font-size:clamp(15px,1.9vw,19px);line-height:1.3;text-align:left;color:#fff;
+ display:flex;align-items:flex-start;gap:10px;
+ background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.16);border-radius:14px;
+ padding:14px 18px;cursor:pointer;transition:.18s}
+.opt .k{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ font-size:14px;font-weight:700;color:#ffd88a;background:rgba(245,200,107,.16);
+ border:1px solid rgba(245,200,107,.36);margin-top:1px}
+.opt.correct .k{color:#0b3d24;background:rgba(255,255,255,.85);border-color:#fff}
+.opt.wrong .k{color:#4a1005;background:rgba(255,255,255,.85);border-color:#fff}
+.opt:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.opt.dim{opacity:.4}
+.opt.correct{background:linear-gradient(180deg,#39d07f,#1d9a58);border-color:#9bf7c4;
+ box-shadow:0 0 28px rgba(57,208,127,.65);opacity:1}
+.opt.wrong{background:linear-gradient(180deg,#ef5b3f,#b62b16);border-color:#ffb3a3;
+ box-shadow:0 0 28px rgba(239,91,63,.6);opacity:1}
+.why{display:none;margin-top:20px;padding:16px 18px;border-left:4px solid #f5c86b;
+ background:rgba(245,200,107,.1);border-radius:0 12px 12px 0;
+ font-size:clamp(14px,1.7vw,17px);line-height:1.5}
+.why.show{display:block;animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.why b{color:#ffd88a}
+.mistake{margin-top:12px;padding:11px 14px;border-left:3px solid #ef5b3f;border-radius:0 10px 10px 0;
+ background:rgba(239,91,63,.14);font-size:.95em;line-height:1.45;color:#ffd9d1}
+.mistake b{color:#ffb3a3}
+.why.correctbox{background:rgba(57,208,127,.12);border-left-color:#39d07f}
+.foot{margin-top:20px;text-align:right}
+.next{font-family:inherit;font-weight:600;font-size:16px;padding:12px 26px;border:0;border-radius:999px;
+ cursor:pointer;color:#20160a;background:linear-gradient(180deg,#ffdd9a,#f0b84e);
+ box-shadow:0 8px 24px rgba(240,184,78,.45)}
+.big{font-size:clamp(38px,7vw,72px);text-align:center;margin-bottom:6px}
+.hint{text-align:center;font-size:clamp(14px,1.7vw,17px);color:#c9d6f5;line-height:1.5}
+.start h1{margin:10px 0 16px}
+.start p{text-align:center;font-size:clamp(15px,1.8vw,18px);line-height:1.5}
+.start .next{display:block;margin:22px auto 0}
+.goat{position:fixed;right:-10px;bottom:-10px;font-size:clamp(56px,9vw,110px);z-index:1;
+ animation:peek 5s ease-in-out infinite;transform-origin:bottom right;
+ filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
+@keyframes peek{0%,100%{transform:rotate(-6deg) translateY(16px)}50%{transform:rotate(4deg) translateY(0)}}
+.clock{position:fixed;left:10px;top:10px;font-size:clamp(34px,5vw,62px);z-index:1;opacity:.85;
+ animation:tick 4s ease-in-out infinite}
+@keyframes tick{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+</style>
+</head>
+<body>
+<div id="snow"></div>
+<div id="bokeh"></div>
+<div id="garland"></div>
+<div class="clock">🕛</div>
+<div class="goat">🐐</div>
+<main class="card" id="card"></main>
+
+<script>
+const Q=[
+{q:"Почему 2027 год называют годом Огненной Козы?",
+ a:["Так постановили астрологи на конгрессе","По восточному календарю: 12 животных и 5 стихий","По знаку зодиака, под которым родятся все дети 2027 года","По славянскому календарю, где годы названы животными"],
+ c:1,
+ why:"В восточном календаре 12 животных умножаются на 5 стихий - дерево, огонь, земля, металл, вода. Получается цикл из 60 лет. 2027-й - год Козы (её же называют Овцой) со стихией Огня, предыдущий такой был в 1967-м. Начинается он не 1 января, а с лунного Нового года в феврале."},
+
+{q:"Откуда пришло выражение «козёл отпущения»?",
+ a:["Из греческих мифов","Из Библии: грехи возлагали на козла и отпускали его в пустыню","С русских ярмарок","Из басен Эзопа"],
+ c:1,
+ why:"В книге Левит описан обряд дня Йом Кипур: один козёл приносился в жертву, а на второго «для Азазеля» возлагали грехи общины и уводили в пустыню. Позже так стали называть того, на кого сваливают чужую вину."},
+
+{q:"Чем прославилась коза Амальтея?",
+ a:["Переплыла Геллеспонт","Вскормила молоком младенца Зевса на Крите","Охраняла золотое руно","Научила людей делать сыр"],
+ c:1,
+ why:"По мифу Амальтея выкормила спрятанного от отца Зевса. Её сломанный рог наполняли плодами и вином - так появился рог изобилия, символ достатка."},
+
+{q:"Слово «трагедия» буквально переводится как...",
+ a:["«Песнь козлов»","«Слёзы богов»","«Крик толпы»","«Гибель героя»"],
+ c:0,
+ why:"Греч. τράγος - «козёл», ᾠδή - «песня». Хор ряженых в козлиные шкуры пел в честь Диониса, и из этого обряда вырос античный театр."},
+
+{q:"Как изображают созвездие и знак Козерога?",
+ a:["Козёл с рыбьим хвостом","Козёл с орлиными крыльями","Обычный козёл","Козёл с золотыми рогами"],
+ c:0,
+ why:"Латинское Capricornus значит «рогатый козёл», но на старинных картах неба это козёл с рыбьим хвостом: по мифу Пан бросился в Нил, спасаясь от чудовища Тифона, и нижняя часть тела стала рыбьей."},
+
+{q:"Что изменил Пётр I в праздновании Нового года?",
+ a:["Запретил ёлки","Перенёс начало года с 1 сентября на 1 января и велел украшать дома ветвями","Придумал салют","Ввёл в меню оливье"],
+ c:1,
+ why:"Указом 1699 года празднование перенесли на 1 января 1700 года. Людям велели украшать ворота ветками сосны, ели и можжевельника, пускать ракеты и жечь огни. До этого год начинался 1 сентября."},
+
+{q:"Из какой страны пришла традиция ставить и украшать ёлку?",
+ a:["Германия","Англия","Норвегия","Россия"],
+ c:0,
+ why:"Украшенное дерево - немецкая рождественская традиция. В XIX веке она распространилась по Европе и прижилась в России, где ёлки сначала были домашними, а потом стали публичными."},
+
+{q:"Жители какой страны под бой часов съедают 12 виноградин?",
+ a:["Италия","Испания","Мексика","Португалия"],
+ c:1,
+ why:"В Испании на Новый год съедают по виноградине на каждый удар часов - по одной на месяц удачи. Обычай связан с виноградным урожаем, а теперь это общенациональный ритуал."},
+
+{q:"Кто написал пьесу-сказку «Двенадцать месяцев»?",
+ a:["К. Чуковский","С. Маршак","П. Бажов","А. Толстой"],
+ c:1,
+ why:"Самуил Маршак написал её в 1943 году по мотивам словацкой народной сказки о девочке, увидевшей сразу все двенадцать месяцев. По пьесе снят знаменитый фильм."},
+
+{q:"Кто написал пьесу «Снегурочка», по которой Римский-Корсаков создал оперу?",
+ a:["А. Островский","А. Пушкин","Н. Гоголь","И. Тургенев"],
+ c:0,
+ why:"Александр Островский написал «Снегурочку» в 1873 году, взяв фольклорный образ дочери Мороза и Весны. Опера Римского-Корсакова появилась несколько лет позже."}
+];
+
+const LET=['А','Б','В','Г'];
+
+/* почему неверен каждый вариант (для верного — пусто) */
+const W=[
+ ["Астрологи ничего не постановляют: календарь сложился в Китае задолго до любых конгрессов.",
+  "",
+  "Зодиак — это 12 созвездий; знак зависит от дня рождения, а не от номера года.",
+  "В славянском календаре тоже были животные-покровители, но Козы среди них нет — счёт восточный."],
+
+ ["В греческих мифах козла виноватым не делали: там Амальтея, Пан и козы в свите Диониса.",
+  "",
+  "С ярмарок пришли другие выражения, а это книжное — из книги Левит.",
+  "У Эзопа козлы есть, но вину на них не возлагали — обычай библейский."],
+
+ ["Геллеспонт переплывал Леандр, а имя Геллы осталось в названии пролива — к Амальтее это не относится.",
+  "",
+  "Золотое руно охранял дракон в Колхиде, а не коза.",
+  "Сыр — человеческое ремесло; заслуга Амальтеи в другом: молоко для Зевса и рог изобилия."],
+
+ ["",
+  "«Слёзы» по-гречески — δάκρυ, ни к τράγος, ни к ᾠδή это отношения не имеет.",
+  "Толпа в театре кричала, но в самом слове — «козёл» и «песня».",
+  "По смыслу близко, но буквальный перевод другой: это «песнь козлов»."],
+
+ ["",
+  "Крылья — у Пегаса и грифонов; у Козерога вместо них рыбий хвост.",
+  "Обычный козёл на картах неба не встречается: Козерог именно морской, с хвостом.",
+  "Золотые рога — примета козы Амальтеи, а не созвездия."],
+
+ ["Наоборот: ёлки Пётр не запрещал, а велел украшать дома ветвями.",
+  "",
+  "Салюты и огни бывали и до него; указ говорил о ракетах, но «придумал салют» — неверно.",
+  "Оливье появился только в 1860-х — почти через полтора века."],
+
+ ["",
+  "В Англии ёлку сделал модной принц Альберт в 1840-х, но привезена она из Германии.",
+  "Норвегия с 1947 года дарит Лондону ёлку — это подарок, а не родина традиции.",
+  "В России ёлки прижились в XIX веке, но обычай пришёл из Германии."],
+
+ ["В Италии на Новый год едят чечевицу и надевают красное — виноград тут ни при чём.",
+  "",
+  "В Мексике новогодние обычаи другие: семейный ужин и пиньята.",
+  "В Португалии обычай похожий, но там съедают 12 изюминок, а не виноградин."],
+
+ ["Чуковский писал «Айболита» и «Мойдодыра», пьесы-сказки о месяцах у него нет.",
+  "",
+  "Бажов — уральские сказы: «Малахитовая шкатулка», «Серебряное копытце».",
+  "А. Толстой написал «Золотой ключик» и обрабатывал русские сказки, но не эту пьесу."],
+
+ ["",
+  "У Пушкина «Сказка о царе Салтане» — опера по ней тоже есть, но «Снегурочка» не его.",
+  "У Гоголя «Ночь перед Рождеством» — опера Римского-Корсакова по ней есть, а «Снегурочки» нет.",
+  "Тургенев писал прозу и пьесы о любви, сказок для театра у него нет."]
+];
+
+const card=document.getElementById('card');
+let i=0,score=0,locked=false,ac=null;
+
+(function snow(){
+  const box=document.getElementById('snow');
+  for(let n=0;n<50;n++){
+    const s=document.createElement('span');
+    s.textContent='❄';
+    s.style.left=Math.random()*100+'vw';
+    s.style.fontSize=(8+Math.random()*16)+'px';
+    s.style.animationDuration=(7+Math.random()*11)+'s';
+    s.style.animationDelay=(-Math.random()*12)+'s';
+    s.style.opacity=(0.25+Math.random()*0.65).toFixed(2);
+    box.appendChild(s);
+  }
+})();
+
+(function decor(){
+  const bokeh=document.getElementById('bokeh');
+  const colors=['255,212,121','110,231,249','255,122,184','180,139,255','142,240,168'];
+  for(let n=0;n<16;n++){
+    const i=document.createElement('i');
+    const size=60+Math.random()*180;
+    i.style.width=size+'px'; i.style.height=size+'px';
+    i.style.left=(Math.random()*100)+'vw';
+    i.style.top=(Math.random()*100)+'vh';
+    const c=colors[n%colors.length];
+    i.style.background='radial-gradient(circle,rgba('+c+',.55) 0%,rgba('+c+',.18) 45%,rgba('+c+',0) 70%)';
+    i.style.filter='blur('+(6+Math.random()*14).toFixed(0)+'px)';
+    i.style.opacity=(0.25+Math.random()*0.4).toFixed(2);
+    bokeh.appendChild(i);
+  }
+  for(let n=0;n<18;n++){
+    const s=document.createElement('div');
+    s.className='spark';
+    s.textContent=Math.random()<0.5?'✦':'✧';
+    s.style.left=(Math.random()*100)+'vw';
+    s.style.top=(Math.random()*100)+'vh';
+    s.style.fontSize=(10+Math.random()*18).toFixed(0)+'px';
+    s.style.animationDelay=(-Math.random()*4).toFixed(2)+'s';
+    document.body.appendChild(s);
+  }
+  const g=document.getElementById('garland');
+  const N=15, pts=[], cols=['#ffd479','#ff7ab8','#6ee7f9','#8ef0a8','#b48bff'];
+  for(let n=0;n<N;n++){
+    const t=n/(N-1);
+    pts.push([2+t*96, 14+46*Math.pow((t-0.5)*2,2)]);
+  }
+  const path='M'+pts.map(function(p){ return p[0].toFixed(2)+' '+p[1].toFixed(2); }).join(' L');
+  g.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="'+path+
+    '" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>'+
+    pts.map(function(p,n){
+      return '<span class="bulb" style="left:'+p[0].toFixed(2)+'%;top:'+p[1].toFixed(2)+
+        '%;--c:'+cols[n%cols.length]+';animation-delay:'+(-n*0.27).toFixed(2)+'s"></span>';
+    }).join('');
+})();
+
+function audio(){
+  if(!ac) ac=new (window.AudioContext||window.webkitAudioContext)();
+  if(ac.state==='suspended') ac.resume();
+  return ac;
+}
+function tone(f,at,dur,type,vol){
+  const c=audio(),o=c.createOscillator(),g=c.createGain(),t=c.currentTime+at;
+  o.type=type||'sawtooth';
+  o.frequency.setValueAtTime(f,t);
+  o.connect(g); g.connect(c.destination);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol||0.12,t+0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.start(t); o.stop(t+dur+0.06);
+}
+function fanfare(){
+  [[523,0],[659,0.11],[784,0.22],[1047,0.33]].forEach(function(n){
+    tone(n[0],n[1],0.35,'square',0.1);
+  });
+  tone(784,0.5,0.8,'triangle',0.13);
+  tone(1047,0.5,0.9,'triangle',0.1);
+  tone(1568,0.5,0.9,'sine',0.07);
+}
+function buzz(){
+  tone(392,0,0.18,'sawtooth',0.11);
+  tone(311,0.15,0.22,'sawtooth',0.12);
+  tone(233,0.32,0.5,'sawtooth',0.13);
+  tone(155,0.5,0.55,'triangle',0.08);
+}
+
+function start(){ i=0; score=0; renderQuestion(); }
+
+function renderQuestion(){
+  locked=false;
+  const q=Q[i];
+  card.innerHTML=
+   '<div class="top"><span class="pill">Вопрос '+(i+1)+' из '+Q.length+'</span>'+
+   '<span class="pill" id="sc">⭐ '+score+'</span></div>'+
+   '<h1>'+q.q+'</h1>'+
+   '<div class="opts">'+q.a.map(function(t,k){
+      return '<button class="opt" data-k="'+k+'"><span class="k">'+LET[k]+'</span><span>'+t+'</span></button>';
+   }).join('')+'</div>'+
+   '<div class="why" id="why"></div>'+
+   '<div class="foot"><button class="next" id="nx" hidden>'+
+      (i===Q.length-1?'Итоги':'Дальше →')+'</button></div>';
+  card.querySelectorAll('.opt').forEach(function(b){
+    b.addEventListener('click',function(){ answer(parseInt(b.dataset.k,10)); });
+  });
+  document.getElementById('nx').addEventListener('click',nextQ);
+}
+
+function answer(k){
+  if(locked) return;
+  locked=true;
+  const q=Q[i];
+  const opts=Array.prototype.slice.call(card.querySelectorAll('.opt'));
+  opts.forEach(function(o){ o.classList.add('dim'); });
+  const ok=(k===q.c);
+  if(ok){
+    score++;
+    opts[k].classList.add('correct');
+    fanfare();
+  }else{
+    opts[k].classList.add('wrong');
+    opts[q.c].classList.add('correct');
+    buzz();
+  }
+  opts[k].classList.remove('dim');
+  opts[q.c].classList.remove('dim');
+  const why=document.getElementById('why');
+  if(ok){
+    why.innerHTML='<b>✅ Верно! Это '+LET[q.c]+') '+q.a[q.c]+'</b><br>'+q.why;
+  }else{
+    why.innerHTML='<b>Правильный ответ: '+LET[q.c]+') '+q.a[q.c]+'</b><br>'+q.why+
+      '<div class="mistake"><b>❌ Ваш вариант '+LET[k]+') '+q.a[k]+' не подходит.</b> '+W[i][k]+'</div>';
+  }
+  why.classList.add('show');
+  document.getElementById('sc').textContent='⭐ '+score;
+  const nx=document.getElementById('nx');
+  nx.hidden=false;
+  why.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function nextQ(){
+  if(i<Q.length-1){ i++; renderQuestion(); }
+  else renderFinal();
+}
+
+function renderFinal(){
+  let msg;
+  if(score>=9) msg='Великолепно! Вы настоящий знаток Нового года.';
+  else if(score>=6) msg='Отличный результат! Праздничное настроение заслужено.';
+  else if(score>=4) msg='Хорошо! Пара фактов стала приятным открытием.';
+  else msg='Не беда: теперь вы знаете больше. Заходите в библиотеку за книгами о традициях!';
+  card.innerHTML=
+   '<div class="start"><div class="big">🎉🐐🎉</div>'+
+   '<h1>'+score+' из '+Q.length+'</h1>'+
+   '<p>'+msg+'</p>'+
+   '<p class="hint">С годом Огненной Козы! Пусть он будет тёплым, как огонь в камине, и упрямым только в хорошем.</p>'+
+   '<button class="next" id="re">Играть снова</button></div>';
+  document.getElementById('re').addEventListener('click',start);
+  if(score>=9) fanfare();
+}
+
+function renderStart(){
+  card.innerHTML=
+   '<div class="start"><div class="big">🎄🐐🕛</div>'+
+   '<h1>Встречаем год Огненной Козы</h1>'+
+   '<p>Новогодняя викторина библиотеки: 10 вопросов о традициях, мифах и книгах.</p>'+
+   '<p class="hint">Выберите вариант ответа. Верный загорится зелёным под фанфары, неверный - красным, а потом мы объясним, как правильно и почему.</p>'+
+   '<button class="next" id="go">Начать игру</button></div>';
+  document.getElementById('go').addEventListener('click',start);
+}
+
+renderStart();
+</script>
+</body>
+</html>
